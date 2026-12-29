@@ -1,0 +1,330 @@
+{
+ "guncel": "2026-12-29T17:06:00Z",
+ "isler": [
+  {
+   "id": "kbys",
+   "baslik": "Kent Bostanları Yönetim Sistemi",
+   "ozet": "Kursiyer, parsel, puanlama ve malzeme takibini tek uygulamada toplar.",
+   "tarih": "2026-12-29",
+   "onem": 3,
+   "url": "https://hekim05.github.io/Bostan_yonetimi/"
+  },
+  {
+   "id": "mutlukent-3d",
+   "baslik": "Mutlukent 3D gezinti",
+   "ozet": "Mutlukent bostanını telefonda gezilebilir 3D olarak sunar.",
+   "tarih": "2026-12-27",
+   "onem": 3,
+   "url": "https://hekim05.github.io/Mutlukent3D/"
+  },
+  {
+   "id": "bostan-plan-2027",
+   "baslik": "2027 Bahar iş planı uygulaması",
+   "ozet": "Bahar iş takvimini ve hatırlatmaları telefonda gösterir.",
+   "tarih": "2026-12-22",
+   "onem": 3,
+   "url": "https://hekim05.github.io/BostanPlan2027/"
+  },
+  {
+   "id": "bostan-rehberi",
+   "baslik": "Bostan Rehberi (Güz + Bahar–Yaz)",
+   "ozet": "İki dönemin yetiştiricilik rehberini tek yerde toplar.",
+   "tarih": "2026-11-29",
+   "onem": 3,
+   "url": "https://hekim05.github.io/BostanRehberi/"
+  },
+  {
+   "id": "bostan-pano",
+   "baslik": "Bostan Pano",
+   "ozet": "Kursiyerlere duyuru, belge, takvim ve soru alanı.",
+   "tarih": "2026-11-23",
+   "onem": 3,
+   "url": "https://hekim05.github.io/BostanPano/"
+  },
+  {
+   "id": "bostan-bekcisi",
+   "baslik": "Bostan Bekçisi",
+   "ozet": "Referans parselleri izleyip sabah brifingi verir.",
+   "tarih": "2026-11-20",
+   "onem": 3,
+   "url": ""
+  },
+  {
+   "id": "bahcivanlik-2027",
+   "baslik": "Bahçıvanlık 2027 hazırlık",
+   "ozet": "Yıllık bahçıvanlık eğitiminin tüm hazırlığını yönetir.",
+   "tarih": "2026-10-28",
+   "onem": 3,
+   "url": "https://hekim05.github.io/Bahcivanlik2027/"
+  },
+  {
+   "id": "haftalik-is-plani",
+   "baslik": "Haftalık iş planı Excel'i",
+   "ozet": "Dört bostanın haftalık işlerini tek tabloda gösterir.",
+   "tarih": "2026-10-04",
+   "onem": 3,
+   "url": ""
+  },
+  {
+   "id": "beslenenbahce",
+   "baslik": "Beslenenbahçe gübre algoritması",
+   "ozet": "Bostan sebzeleri için organik gübreleme karar desteği.",
+   "tarih": "2026-12-28",
+   "onem": 2,
+   "url": "https://hekim05.github.io/Beslenenbahce/"
+  },
+  {
+   "id": "giresun28",
+   "baslik": "Giresun 28 oyunu",
+   "ozet": "Üç boyutlu şehirde geçen tarayıcı oyunu.",
+   "tarih": "2026-12-27",
+   "onem": 2,
+   "url": "https://hekim05.github.io/Giresun28/"
+  },
+  {
+   "id": "bostan-mimari",
+   "baslik": "Bostan Mimarı",
+   "ozet": "Kasa, sulama ve toprak karışımını planlar.",
+   "tarih": "2026-12-20",
+   "onem": 2,
+   "url": "https://hekim05.github.io/BostanMimari/"
+  },
+  {
+   "id": "ic-mekan-egitimi",
+   "baslik": "İç mekan bitkileri eğitimi",
+   "ozet": "İki haftalık bakım ve sukulent çoğaltma dersi hazırlığı.",
+   "tarih": "2026-12-10",
+   "onem": 2,
+   "url": "https://drive.google.com/drive/folders/1kjoBavbewl-RkMZ0vdDjis3JnLl_9yAu"
+  },
+  {
+   "id": "bitki-simulatoru",
+   "baslik": "Bitki Gelişim Simülatörü",
+   "ozet": "Farklı koşulların yetiştiricilik sonucunu gösterir.",
+   "tarih": "2026-12-07",
+   "onem": 2,
+   "url": "https://hekim05.github.io/Bitkisimulatoru/"
+  },
+  {
+   "id": "tohum-bankasi",
+   "baslik": "Tohum Bankası",
+   "ozet": "Kavanoz ve zarf etiketlerinden tohum envanteri çıkarır.",
+   "tarih": "2026-11-24",
+   "onem": 2,
+   "url": "https://hekim05.github.io/TohumBankasi/"
+  },
+  {
+   "id": "ev-sarj-genel",
+   "baslik": "EV Şarj (herkese açık)",
+   "ozet": "Elektrikli araç için şarj, maliyet ve menzil analizi.",
+   "tarih": "2026-11-11",
+   "onem": 2,
+   "url": "https://hekim05.github.io/EV-sarj-/"
+  },
+  {
+   "id": "guz-rehberi",
+   "baslik": "Güz 2026 Rehberi",
+   "ozet": "Güz dikim takvimi ve bakımını çevrimdışı sunar.",
+   "tarih": "2026-11-01",
+   "onem": 2,
+   "url": "https://hekim05.github.io/Guz-Rehberi-2026/"
+  },
+  {
+   "id": "kursiyer-rehberi",
+   "baslik": "Kursiyer Yetiştiricilik Rehberi",
+   "ozet": "Güz parseli hazırlığı ve altı türün bakımını anlatır.",
+   "tarih": "2026-10-16",
+   "onem": 2,
+   "url": "https://hekim05.github.io/kursiyer_guz_rehberi_26/"
+  },
+  {
+   "id": "anlik-ceviri",
+   "baslik": "Anlık Çeviri",
+   "ozet": "Tarayıcıda çalışan anlık çeviri sayfası.",
+   "tarih": "2026-06-20",
+   "onem": 2,
+   "url": "https://hekim05.github.io/Alikceviri/"
+  },
+  {
+   "id": "besleyenbahce",
+   "baslik": "BesleyenBahçe Asistanı",
+   "ozet": "Kursiyerlere bitki tanıma ve hastalık desteği.",
+   "tarih": "2026-06-11",
+   "onem": 2,
+   "url": "https://hekim05.github.io/Besleyenbah-eAsistan-/"
+  }
+ ],
+ "belgeler": [
+  {
+   "id": "b-alacaatli-ozet",
+   "baslik": "Alacaatlı Bostanı Yönetici Özeti",
+   "ozet": "Alacaatlı mahalle bostanı projesinin yöneticiye sunulacak kısa özeti.",
+   "tarih": "2026-12-22",
+   "onem": 3,
+   "url": "https://drive.google.com/file/d/1Vvud3PSwjuz-3Yf6hmnW-NK5RjPuTi-3/view",
+   "tur": "ozet"
+  },
+  {
+   "id": "b-rapor-2027",
+   "baslik": "2027 Bahar Raporu ve Yönetici Özeti",
+   "ozet": "A4 rapor, sürüm 6: başta yönetici özeti, ardından fide, toprak işleme ve iş takvimi ayrıntıları.",
+   "tarih": "2026-12-17",
+   "onem": 3,
+   "url": "https://drive.google.com/file/d/1eNrK8BiwuZe6N0tAGiop5NAzsCTy_PLu/view",
+   "tur": "ozet"
+  },
+  {
+   "id": "b-dosya-seti",
+   "baslik": "2027 Bahar Dosya Seti",
+   "ozet": "Bahar döneminin baskıya hazır A4 dosya seti, sürüm 4.",
+   "tarih": "2026-12-17",
+   "onem": 3,
+   "url": "https://drive.google.com/file/d/1UH-oWXHxevOWxg3PZD8CtMoFUCe0979g/view",
+   "tur": "set"
+  },
+  {
+   "id": "b-is-plani",
+   "baslik": "2027 Bahar İş Planı (Excel)",
+   "ozet": "Bahar dönemi iş planı tablosu, sürüm 17.",
+   "tarih": "2026-12-17",
+   "onem": 3,
+   "url": "https://drive.google.com/file/d/1I1syMR5gSqvanA_Lq0-n3fvih1Vw-kKP/view",
+   "tur": "set"
+  },
+  {
+   "id": "b-bahcivanlik",
+   "baslik": "Bahçıvanlık Eğitimi 2027 Dosyası",
+   "ozet": "Program, görev takvimi, eğitmen listesi, resmî yazılar ve ihtiyaç listeleri tek dosyada.",
+   "tarih": "2026-10-27",
+   "onem": 3,
+   "url": "https://drive.google.com/file/d/15b5VAsM_VXbnflcslhTcc3fJF9kfLhOG/view",
+   "tur": "set"
+  },
+  {
+   "id": "b-ukasa-ozet",
+   "baslik": "İki Kursiyerlik U Kasa Yönetici Özeti",
+   "ozet": "İki kursiyerin paylaştığı U kasa düzeninin yönetici özeti.",
+   "tarih": "2026-12-22",
+   "onem": 2,
+   "url": "https://drive.google.com/file/d/1Zlfj8vcej1qJu8e5sqIB8Jwz0i24B0Ez/view",
+   "tur": "ozet"
+  },
+  {
+   "id": "b-alacaatli-maliyet",
+   "baslik": "Alacaatlı Yaklaşık Maliyet",
+   "ozet": "Alacaatlı bostanının yaklaşık maliyet tablosu.",
+   "tarih": "2026-12-20",
+   "onem": 2,
+   "url": "https://drive.google.com/file/d/1zWvMPYbSoKx9x6u_oCFtjdN3HeJk1ISU/view",
+   "tur": "rapor"
+  },
+  {
+   "id": "b-kontrol",
+   "baslik": "2027 Hazırlık Kontrol Listesi",
+   "ozet": "Bostanların bahar hazırlığı için kontrol listesi, sürüm 18.",
+   "tarih": "2026-12-17",
+   "onem": 2,
+   "url": "https://drive.google.com/file/d/1avEjgo8ZlKBFa_DryUbGBNCsFvXdpsEO/view",
+   "tur": "set"
+  },
+  {
+   "id": "b-alacaatli-rapor",
+   "baslik": "Alacaatlı Uygulama Raporu",
+   "ozet": "Alacaatlı mahalle bostanının uygulama raporu.",
+   "tarih": "2026-12-11",
+   "onem": 2,
+   "url": "https://drive.google.com/file/d/1dPHr18fwlc4Zcr_RXGT5pgM1IXtn42jB/view",
+   "tur": "rapor"
+  },
+  {
+   "id": "b-teraryum",
+   "baslik": "Teraryum Atölyesi Kursiyer Rehberi",
+   "ozet": "Teraryum atölyesine katılanlar için rehber.",
+   "tarih": "2026-11-29",
+   "onem": 2,
+   "url": "https://drive.google.com/file/d/1kyzjnEhXBiw23xWdCgVm1FE0U9jLPx5n/view",
+   "tur": "rehber"
+  },
+  {
+   "id": "b-bahar-rehberi",
+   "baslik": "Bostan Rehberi, Bahar",
+   "ozet": "Bahar dönemi bostan rehberinin belge sürümü.",
+   "tarih": "2026-11-29",
+   "onem": 2,
+   "url": "https://drive.google.com/file/d/1YX7ZnN2FdfjgX3wXD0BSzmKANvyu7zED/view",
+   "tur": "rehber"
+  },
+  {
+   "id": "b-pano-kilavuz",
+   "baslik": "Bostan Pano Kullanım Kılavuzu",
+   "ozet": "Bostan Pano uygulamasının kısa kullanım kılavuzu.",
+   "tarih": "2026-11-17",
+   "onem": 2,
+   "url": "https://drive.google.com/file/d/17RiZe8AB8S2cn1SLIyx91sYoY8hKPLyt/view",
+   "tur": "rehber"
+  },
+  {
+   "id": "b-kabul",
+   "baslik": "İlaç ve Gübre Kabul Listesi",
+   "ozet": "Zirai ilaç ve gübre teslimatında kullanılan kontrol listesi.",
+   "tarih": "2026-11-16",
+   "onem": 2,
+   "url": "https://drive.google.com/file/d/1YlBATsCFPrun7m3sNNgwWkvG83iR9dsM/view",
+   "tur": "set"
+  },
+  {
+   "id": "b-cop31",
+   "baslik": "COP31 Tanıtım Metni",
+   "ozet": "Kent bostanlarını COP31 için tanıtan metin.",
+   "tarih": "2026-11-03",
+   "onem": 2,
+   "url": "https://drive.google.com/file/d/1xTeT1iPf6pOa76DSfYkoVAJx8TQbQAcG/view",
+   "tur": "rehber"
+  },
+  {
+   "id": "b-bekci-denetim",
+   "baslik": "Bostan Bekçisi Öngörü Denetimi",
+   "ozet": "Bostan Bekçisi’nin öngörü ve mühendislik denetimi raporu.",
+   "tarih": "2026-10-24",
+   "onem": 2,
+   "url": "https://drive.google.com/file/d/12afwZ1hKFxs5-7SBh9DRrBeuYdQgCzcW/view",
+   "tur": "rapor"
+  },
+  {
+   "id": "b-cigdem",
+   "baslik": "Çiğdem Lokali Eğitim Programı",
+   "ozet": "Çiğdem Emekli Lokali Kasım 2026 eğitim programı.",
+   "tarih": "2026-10-21",
+   "onem": 2,
+   "url": "https://drive.google.com/file/d/1C2i9hDTODD1T8DtbIhDX4LA7dCya1H0H/view",
+   "tur": "rehber"
+  },
+  {
+   "id": "b-ahlatlibel",
+   "baslik": "Ahlatlıbel Atatürk Parkı Raporu",
+   "ozet": "Uydu verilerine göre alan, bitki ve çim sağlığı raporu.",
+   "tarih": "2026-10-09",
+   "onem": 2,
+   "url": "https://drive.google.com/file/d/1QxoPIKltMlCltH1mItpZ8OpPHvCxcFcH/view",
+   "tur": "rapor"
+  },
+  {
+   "id": "b-dalkilic",
+   "baslik": "Muharrem Dalkılıç Parkı Raporu",
+   "ozet": "Parkın uydu izleme raporu.",
+   "tarih": "2026-10-09",
+   "onem": 2,
+   "url": "https://drive.google.com/file/d/1xaM_Mt54RUc9voYmI9xCoeQUhebLG6A_/view",
+   "tur": "rapor"
+  },
+  {
+   "id": "b-mini-sera",
+   "baslik": "Mini Sera Teknik Raporu",
+   "ozet": "3D baskı çerçeveli mini seranın teknik raporu.",
+   "tarih": "2026-10-01",
+   "onem": 2,
+   "url": "https://drive.google.com/file/d/1tYGV0bnJKRHYAJD3RAkbxljLV_beJVZe/view",
+   "tur": "rapor"
+  }
+ ]
+}
