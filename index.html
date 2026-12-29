@@ -73,6 +73,7 @@ dialog{border:0;border-radius:16px;padding:20px;width:min(520px,calc(100% - 24px
 
 #ofis{height:clamp(300px,44vh,560px)}.altsira{justify-content:flex-end}.tamD{margin-top:32px;border-top:1px solid var(--cizgi);padding-top:20px}.tamD p{color:var(--soft);font-size:15px;margin:0 0 12px;max-width:60ch}footer{color:var(--soft);font-size:14px;margin-top:28px}
 #sefLink{position:fixed;right:14px;bottom:18px;z-index:20;min-height:56px;padding:0 20px;border-radius:28px;background:#14694f;color:#fff;font-weight:700;font-size:17px;display:flex;align-items:center;text-decoration:none;box-shadow:0 4px 14px #040c1f66}#bildirim{bottom:86px}main{padding-bottom:110px}
+#kartvizit{bottom:14px;width:min(360px,calc(100% - 92px))}
 </style></head><body>
 <section id="ofis" aria-label="Ajanların çalıştığı ofis">
  <div class="ust"><div><h1>Çalışma Defteri</h1><p id="ozet">Çalışmalar yükleniyor</p></div><button class="cam" id="buyut" type="button">Büyüt</button></div>
@@ -94,7 +95,7 @@ dialog{border:0;border-radius:16px;padding:20px;width:min(520px,calc(100% - 24px
 <div id="bildirim" role="status" hidden><span id="bMetin"></span><button class="cam" id="bGeri" type="button">Geri al</button></div>
 <script>
 {
-const APP_VERSION = '2026.12.29-2';
+const APP_VERSION = '2026.12.29-3';
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),DEFTER='https://claude.ai/artifact/MqE9ai74DQqGLD1QeHy6Zb';
 const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],AYK=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'],GUN=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
 const BTUR={ozet:'Yönetici özetleri',set:'Dosya setleri ve planlar',rapor:'Raporlar',rehber:'Rehberler ve metinler'},YILDIZ='<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z"/></svg>';

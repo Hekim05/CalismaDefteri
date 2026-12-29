@@ -53,7 +53,7 @@ function sehir(gece) {
   });
 }
 
-function kur(kap, ajanlar, secildi) {
+function kur(kap, ajanlar, secildi, yuz) {
   const kucuk = Math.min(innerWidth, screen.width) < 720, sakin = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const cizer = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   cizer.setPixelRatio(Math.min(devicePixelRatio || 1, kucuk ? 1.6 : 2));
@@ -66,7 +66,7 @@ function kur(kap, ajanlar, secildi) {
   const pm = new T.PMREMGenerator(cizer); sahne.environment = pm.fromScene(new T.RoomEnvironment(), .04).texture; pm.dispose();
   const kam = new T.PerspectiveCamera(38, 1, .1, 60);
   const kontrol = new T.OrbitControls(kam, cizer.domElement);
-  Object.assign(kontrol, { enableDamping: true, dampingFactor: .07, enablePan: false, minDistance: 3.4, maxDistance: 19, minPolarAngle: .55, maxPolarAngle: 1.45, minAzimuthAngle: -.75, maxAzimuthAngle: 1.05, rotateSpeed: .6 });
+  Object.assign(kontrol, { enableDamping: true, dampingFactor: .07, enablePan: false, minDistance: 1, maxDistance: 19, minPolarAngle: .55, maxPolarAngle: 1.45, minAzimuthAngle: -.75, maxAzimuthAngle: 1.05, rotateSpeed: .6 });
   // Telefonda tek parmak sayfayı kaydırabilsin: dikey hareket sayfanın, yatay hareket sahnenin.
   cizer.domElement.style.touchAction = 'pan-y'; kontrol.enableZoom = false;
 
@@ -165,7 +165,7 @@ function kur(kap, ajanlar, secildi) {
   kutu(kose, .82, .2, .78, M.deri, 0, .26, 0, .07); kutu(kose, .6, .15, .66, M.deri, 0, .4, -.05, .07); const sirt = kutu(kose, .7, .86, .2, M.deri, 0, .76, .36, .09); sirt.rotation.x = .26; const bas = kutu(kose, .5, .2, .15, M.deri, 0, 1.13, .39, .07); bas.rotation.x = .26;
   [-1, 1].forEach(y => { kutu(kose, .15, .42, .76, M.deri, y * .4, .43, .02, .07); const kulak = kutu(kose, .1, .5, .3, M.deri, y * .36, .95, .33, .05); kulak.rotation.x = .26; }); [[-.33, -.3], [.33, -.3], [-.33, .32], [.33, .32]].forEach(([x, z]) => silindir(kose, .025, .016, .17, M.ahsap, x, .085, z, 12));
   kutu(kose, .56, .2, .44, M.deri, 0, .33, -1.02, .08); [[-.2, -1.17], [.2, -1.17], [-.2, -.87], [.2, -.87]].forEach(([x, z]) => silindir(kose, .02, .014, .24, M.ahsap, x, .12, z, 10));
-  const ben = insan(kose, { ten: 0xd6a07a, sac: 0x2b221d, ust: 0x24466e, alt: mat(0xb29a74, .92), otur: .47, egim: .24, dx: .3, dz: -.05, el: [V(.02, -.02, -.25), V(-.13, .13, -.2)], bacak: [[V(-.12, .56, -.46), V(-.05, .5, -.98)], [V(.12, .58, -.46), V(.03, .59, -.97)]], ayak: [.25, .3] });
+  const ben = insan(kose, { ten: 0xc08f74, sac: 0x2b221d, ust: 0x24466e, alt: mat(0xb29a74, .92), otur: .47, egim: .24, dx: .3, dz: -.05, el: [V(.02, -.02, -.25), V(-.13, .13, -.2)], bacak: [[V(-.12, .56, -.46), V(-.05, .5, -.98)], [V(.12, .58, -.46), V(.03, .59, -.97)]], ayak: [.25, .3] });
   ben.govde.position.z = .08; ben.govde.children.forEach(() => { });
   { const e = ben.onkol[1], c = new T.Group(); c.position.set(-.13, .15, -.24); e.add(c); c.rotation.x = -.24; const pr = [[.012, 0], [.024, .003], [.027, .02], [.019, .045], [.026, .08]].map(a => new T.Vector2(...a)); ekle(c, new T.LatheGeometry(pr, 20), M.cam, 0, 0, 0, 0); ekle(c, new T.LatheGeometry([[0, .004], [.023, .004], [.025, .02], [.018, .044], [.022, .066], [0, .066]].map(a => new T.Vector2(...a)), 20), M.cay, 0, 0, 0, 0); }
   const sehpa = new T.Group(); sehpa.position.set(.82, 0, -.12); kose.add(sehpa); silindir(sehpa, .24, .24, .025, M.ahsap, 0, .5, 0, 36); silindir(sehpa, .015, .015, .48, M.siyah, 0, .25, 0); silindir(sehpa, .16, .17, .015, M.siyah, 0, .01, 0); [0x1f5fa8, 0xe0b04c, 0xb9473a].forEach((r, i) => { const q = kutu(sehpa, .2, .028, .14, mat(r, .8), -.04, .528 + i * .029, .02, .004); q.rotation.y = i * .3; }); silindir(sehpa, .05, .05, .008, M.beyaz, .13, .517, -.1);
@@ -193,7 +193,7 @@ function kur(kap, ajanlar, secildi) {
 
   let hedef = null; const bak = V(.05, .75, -.35);
   const genel = () => { const o = kam.aspect, dar = o < 1.1, u = dar ? Math.min(17, 11.6 / Math.max(.55, o)) : Math.max(9.4, 13 / Math.sqrt(o)), b = dar ? V(.55, 1.35, -.2) : bak.clone(); return { k: (dar ? V(1.6, 4.3, 8.2) : V(2.0, 3.7, 8.2)).normalize().multiplyScalar(u).add(b), b }; };
-  const odak = i => { if (i === undefined || i === null) hedef = genel(); else { const p = i < 0 ? benNokta : kisiler[i].nokta, dar = kam.aspect < 1.1, b = p.clone(); b.y = dar ? .1 : .95; const yon = i < 0 ? V(-.1, .32, 1) : V(.75, .42, 1); hedef = { k: b.clone().add(yon.normalize().multiplyScalar(dar ? 4.9 : 3.7)), b }; } if (sakin) { kam.position.copy(hedef.k); kontrol.target.copy(hedef.b); hedef = null; } iste(); };
+  const odak = i => { if (i === undefined || i === null) hedef = genel(); else { const p = i < 0 ? benNokta : kisiler[i].nokta, dar = kam.aspect < 1.1, b = p.clone(); b.y = dar ? .1 : .95; const yon = i < 0 ? (yuz ? V(-.72, .16, 1) : V(-.1, .32, 1)) : V(.75, .42, 1); if (i < 0 && yuz) b.y = dar ? 1 : 1.13; hedef = { k: b.clone().add(yon.normalize().multiplyScalar(i < 0 && yuz ? (dar ? 2 : 1.45) : dar ? 4.9 : 3.7)), b }; } if (sakin) { kam.position.copy(hedef.k); kontrol.target.copy(hedef.b); hedef = null; } iste(); };
   kontrol.addEventListener('start', () => { hedef = null; });
   let ilk = true; const boyut = () => { const w = kap.clientWidth, h = kap.clientHeight; if (!w || !h) return; cizer.setSize(w, h, false); kam.aspect = w / h; kam.fov = w / h < 1.1 ? 45 : 36; kam.updateProjectionMatrix(); if (ilk) { const g = genel(); kam.position.copy(g.k); kontrol.target.copy(g.b); ilk = false; } cizer.shadowMap.needsUpdate = true; iste(); };
   const ip = V(0, 0, 0); let z0 = performance.now(), z = 0, gorunur = true, sonKare = 0;
@@ -207,13 +207,60 @@ function kur(kap, ajanlar, secildi) {
     kontrol.update(); cizer.render(sahne, kam);
     const W = kap.clientWidth, H = kap.clientHeight; etiket.forEach(e => { ip.copy(e.p).project(kam); const x = (ip.x + 1) / 2 * W, y = (1 - ip.y) / 2 * H; e.b.style.transform = `translate(${x}px,${y}px) translate(-50%,-100%)`; e.b.style.visibility = ip.z < 1 && x > 24 && x < W - 24 && y > 96 && y < H ? 'visible' : 'hidden'; });
     if (!sakin || hedef) iste(); };
+  // YAKINLAŞMA: parmakların altındaki nokta yerinde kalır. İki parmak, + ve −, Ctrl+tekerlek; karaktere dokununca ona gider.
+  const isin = new T.Raycaster(), tuv = cizer.domElement, UZ = [1.1, 19];
+  const vur = (x, y) => { const k = tuv.getBoundingClientRect(); isin.setFromCamera({ x: (x - k.left) / k.width * 2 - 1, y: 1 - (y - k.top) / k.height * 2 }, kam); return isin.intersectObjects(sahne.children, true).find(h => h.object.isMesh); };
+  const olcek = (P, c, t, s) => { const u = c.distanceTo(t), k = Math.min(UZ[1], Math.max(UZ[0], u * s)) / u; return { k: P.clone().add(c.clone().sub(P).multiplyScalar(k)), b: P.clone().add(t.clone().sub(P).multiplyScalar(k)) }; };
+  const parmak = new Map(); let cimdik = null, dokunus = null;
+  const ikili = () => { const [a, b] = [...parmak.values()]; return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, u: Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)) }; };
+  kap.addEventListener('touchstart', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false }); kap.addEventListener('touchmove', e => { if (e.touches.length > 1 || cimdik) e.preventDefault(); }, { passive: false });
+  kap.addEventListener('pointerdown', e => { if (e.target.closest('#kartvizit,.ust button,.yk')) return; parmak.set(e.pointerId, { x: e.clientX, y: e.clientY }); dokunus = parmak.size === 1 && e.target === tuv ? { x: e.clientX, y: e.clientY, t: performance.now() } : null; if (parmak.size === 2) { const i = ikili(), h = vur(i.x, i.y); hedef = null; kontrol.enabled = false; cimdik = { u: i.u, P: h ? h.point.clone() : kontrol.target.clone(), c: kam.position.clone(), t: kontrol.target.clone() }; } });
+  addEventListener('pointermove', e => { if (!parmak.has(e.pointerId)) return; parmak.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (cimdik && parmak.size === 2) { const y = olcek(cimdik.P, cimdik.c, cimdik.t, cimdik.u / ikili().u); kam.position.copy(y.k); kontrol.target.copy(y.b); iste(); } });
+  const birak = e => { if (!parmak.delete(e.pointerId)) return; if (cimdik && parmak.size < 2) { cimdik = null; if (kam.position.distanceTo(kontrol.target) > genel().k.distanceTo(genel().b) * .97) hedef = genel(); } if (!parmak.size) kontrol.enabled = true; iste(); };
+  addEventListener('pointerup', e => { const d = dokunus; if (d && parmak.size === 1 && parmak.has(e.pointerId) && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 9 && performance.now() - d.t < 500) { let o = vur(e.clientX, e.clientY)?.object; for (; o; o = o.parent) { const i = o === kose ? -1 : kisiler.findIndex(k => k.g === o); if (o === kose || i >= 0) { secildi(i); odak(i); break; } } } dokunus = null; birak(e); });
+  addEventListener('pointercancel', birak);
+  tuv.addEventListener('wheel', e => { if (!e.ctrlKey) return; e.preventDefault(); const h = vur(e.clientX, e.clientY), y = olcek(h ? h.point : kontrol.target, kam.position, kontrol.target, Math.exp(e.deltaY * .01)); hedef = null; kam.position.copy(y.k); kontrol.target.copy(y.b); iste(); }, { passive: false });
+  const yk = document.createElement('div'); yk.className = 'yk'; et.style.touchAction = 'pan-y'; etiket.forEach(e => { e.b.style.touchAction = 'pan-y'; }); yk.style.cssText = 'position:absolute;right:14px;bottom:14px;display:flex;flex-direction:column;gap:8px;z-index:2';
+  [['+', 'Yakınlaş', .62], ['−', 'Uzaklaş', 1.6]].forEach(([m, ad, s]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = m; b.setAttribute('aria-label', ad); b.style.cssText = 'width:46px;height:46px;border-radius:12px;border:1px solid #ffffff55;background:#0b2e6bdd;color:#fff;font:700 24px/1 system-ui,sans-serif;cursor:pointer';
+    b.onclick = () => { const n = hedef || { k: kam.position, b: kontrol.target }, y = olcek(n.b, n.k, n.b, s), g = genel(); hedef = s > 1 && y.k.distanceTo(y.b) > g.k.distanceTo(g.b) * .97 ? g : y; if (sakin) { kam.position.copy(hedef.k); kontrol.target.copy(hedef.b); hedef = null; } iste(); }; yk.append(b); });
+  kap.append(yk);
   let bekliyor = false; function iste() { if (!bekliyor) { bekliyor = true; requestAnimationFrame(kare); } }
   kontrol.addEventListener('change', () => { if (sakin) iste(); });
   new ResizeObserver(boyut).observe(kap); new IntersectionObserver(e => { gorunur = e[e.length - 1].isIntersecting; if (gorunur) { z0 = performance.now(); iste(); } }).observe(kap);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { z0 = performance.now(); iste(); } });
   cizer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); kap.classList.add('yok'); });
+  // Sertaç'ın yüzü: fotoğraf, yüz hattına göre biçimlenmiş başa önden giydirilir.
+  const yuzTak = (kisi, img) => {
+    const S = 3000, MX = 862, ky = p => -.118 + (1715 - p) / S, U = p => (p - 500) / 700, W = p => 1 - (p - 740) / 990;
+    const HAT = [[985, 585, 1108], [1100, 582, 1122], [1200, 580, 1122], [1250, 592, 1120], [1300, 608, 1119], [1350, 630, 1119], [1400, 642, 1120], [1450, 656, 1120], [1500, 670, 1116], [1550, 684, 1104], [1600, 708, 1078], [1650, 748, 1026], [1680, 788, 984], [1702, 828, 938]];
+    const hat = p => { let i = 1; while (i < HAT.length - 1 && HAT[i][0] < p) i++; const a = HAT[i - 1], b = HAT[i], t = Math.min(1, Math.max(0, (p - a[0]) / (b[0] - a[0]))); return [a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; };
+    const der = p => p < 1500 ? .1 : .1 - .034 * ((p - 1500) / 202) ** 2, G = (x, y, a, b, c, d) => Math.exp(-(((x - a) / c) ** 2) - ((y - b) / d) ** 2);
+    const izgara = (n, m, f) => { const p = [], u = [], q = []; for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++) { const r = f(i / n, j / m); p.push(r[0], r[1], r[2]); u.push(r[3] || 0, r[4] || 0); if (i < n && j < m) { const a = i * (m + 1) + j, b = a + m + 1; q.push(a, b, a + 1, b, b + 1, a + 1); } } const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(u, 2)); g.setIndex(q); g.computeVertexNormals(); return g; };
+    const { kafa } = kisi; kafa.clear(); kafa.scale.setScalar(1.24); kafa.position.y = .712;
+    const resim = new T.Texture(img); resim.encoding = T.sRGBEncoding; resim.anisotropy = cizer.capabilities.getMaxAnisotropy(); resim.needsUpdate = true;
+    const deri = new T.MeshStandardMaterial({ map: resim, roughness: .8, envMapIntensity: .35, emissive: 0xffffff, emissiveMap: resim, emissiveIntensity: .16, side: T.DoubleSide });
+    const onYuz = izgara(60, 48, (i, j) => { const alt = Math.max(0, i - .94) / .06, p = 985 + Math.min(1, i / .94) * 717, [l, r] = hat(p), a = (j - .5) * Math.PI, px = (l + r) / 2 + (r - l) / 2 * Math.sin(a), k = Math.cos(a);
+      let z = der(p) * Math.pow(k, .8); z += (.02 * G(px, p, 850, 1335, 46, 62) + .011 * G(px, p, 846, 1240, 34, 70) + .006 * G(px, p, 860, 1475, 110, 45) + .006 * G(px, p, 865, 1640, 90, 50) + .007 * G(px, p, 700, 1230, 110, 85) + .007 * G(px, p, 985, 1215, 115, 85)) * Math.min(1, k * 2.5);
+      return [-(px - MX) / S * (1 - alt * .5), ky(p) - alt * .008 * k, -z * (1 - alt * .75), U(px), W(p)]; });
+    ekle(kafa, onYuz, deri);
+    const ten = mat(0xb98a72, .7, 0, { envMapIntensity: .3, side: T.DoubleSide }), sac = mat(0x2c2420, .95, 0, { envMapIntensity: .2, side: T.DoubleSide }), sp = mat(0x37363e, .92, 0, { envMapIntensity: .25, side: T.DoubleSide });
+    const arka = (a, b, m, kat) => ekle(kafa, izgara(20, 24, (i, j) => { const p = a + (b - a) * i, [l, r] = hat(Math.min(1640, p)), q = (j - .5) * Math.PI; return [-((l + r) / 2 - MX + (r - l) / 2 * Math.sin(q)) / S * kat, ky(p), Math.cos(q) * (p < 1450 ? .1 : .1 - .04 * ((p - 1450) / 252) ** 1.5)]; }), m);
+    arka(985, 1400, sac, 1.004); arka(1395, 1702, ten, .998);
+    [[1138, 1], [580, -1]].forEach(([p, y]) => { const k = ekle(kafa, new T.SphereGeometry(.026, 16, 14), ten, -(p - MX) / S, ky(1270), .012); k.scale.set(.42, 1.15, .75); k.rotation.y = y * .35; kutu(kafa, .005, .009, .075, M.siyah, -(p - MX) / S * .985, ky(1195), -.018, .002); });
+    // şapka: kumaş rengi ve işleme fotoğraftan
+    const kep = doku(tuval(2048, 512, (g, w, h) => { g.fillStyle = '#26252b'; g.fillRect(0, 0, w, h); const r = zar(3); for (let i = 0; i < 9000; i++) { g.fillStyle = r() > .5 ? 'rgba(255,255,255,.03)' : 'rgba(0,0,0,.09)'; g.fillRect(r() * w, r() * h, 3, 1.5); }
+      const s = tuval(260, 200, c => { c.save(); c.beginPath(); [[0, 84], [104, 20], [140, 12], [260, 42], [260, 200], [0, 200]].forEach(q => c.lineTo(...q)); c.clip(); c.drawImage(img, 186, 24, 250, 180, 0, 0, 260, 200); c.restore(); const m = c.createRadialGradient(130, 98, 0, 130, 98, 130); m.addColorStop(.84, '#000'); m.addColorStop(1, 'rgba(0,0,0,0)'); c.globalCompositeOperation = 'destination-in'; c.setTransform(1, 0, 0, .77, 0, 22); c.fillStyle = m; c.fillRect(0, -40, 260, 320); });
+      g.drawImage(s, w / 2 - 190, h * .13, 380, 330); g.strokeStyle = 'rgba(0,0,0,.5)'; g.lineWidth = 2; for (let i = 0; i < 6; i++) { const x = w * (i + .001) / 6; if (i !== 3) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); } } }));
+    const kumasM = mat(0xffffff, .92, 0, { map: kep, envMapIntensity: .25, side: T.DoubleSide }), OX = -.0005;
+    ekle(kafa, izgara(24, 64, (i, j) => { const h = 1 - i, k = Math.pow(Math.max(0, 1 - h ** 3.6), 1 / 3.6), q = (j - .5) * 2 * Math.PI, on = Math.max(0, Math.cos(q)); return [OX - .0965 * k * Math.sin(q), .083 + .024 * on * (1 - h) + (.115 - .024 * on * (1 - h)) * h, -.107 * k * Math.cos(q), j, h]; }), kumasM);
+    ekle(kafa, new T.SphereGeometry(.007, 12, 8), sp, OX, .199, 0);
+    const siper = d => izgara(12, 32, (i, j) => { const u = (j - .5) * 2, a = u * 1.32, y = .118 - .042 * u * u - i * .018 - d; return [OX - Math.sin(a) * (.096 + .006 * i), y, -.1 * Math.cos(a) - i * .072 * Math.sqrt(Math.max(0, 1 - u * u))]; });
+    ekle(kafa, siper(0), sp); ekle(kafa, siper(.004), sp);
+    cizer.shadowMap.needsUpdate = true; iste();
+  };
+  if (yuz) { const r = new Image(); r.onload = () => { try { yuzTak(ben, r); } catch (e) { console.warn(e); } }; r.src = yuz; }
   boyut();
-  return { guncelle, odak, tam: v => { kontrol.enableZoom = v; cizer.domElement.style.touchAction = v ? 'none' : 'pan-y'; } };
+  return { guncelle, odak, tam: v => { cizer.domElement.style.touchAction = v ? 'none' : 'pan-y'; } };
 }
 window.Ofis = { kur };
 }

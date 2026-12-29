@@ -1,4 +1,4 @@
-const VERSION = '2026.12.29-2';
+const VERSION = '2026.12.29-3';
 const CACHE = 'app-defter-' + VERSION, T = 'https://cdn.jsdelivr.net/npm/three@0.147.0/';
 const KABUK = ['./', './index.html', './ofis.js', './veri.json', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 const CDN = ['build/three.min.js', 'examples/js/controls/OrbitControls.js', 'examples/js/environments/RoomEnvironment.js', 'examples/js/geometries/RoundedBoxGeometry.js'].map(x => T + x);
