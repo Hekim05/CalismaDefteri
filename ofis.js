@@ -8,6 +8,7 @@ const AJAN_YER = [
   { x: 1.45, z: -2.3, r: -0.2, sac: 0x6b4326, ust: 0xb9473a, ten: 0xe3b594, kadin: true },
   { x: -3.7, z: 1.15, r: 0.75, sac: 0x3b2a20, ust: 0x45506b, ten: 0xd4a07c },
   { x: -0.7, z: 0.75, r: 0.3, sac: 0x1d1512, ust: 0x3f7d4a, ten: 0xb97d58 },
+  { x: 4.0, z: -2.15, r: Math.PI - .5, sac: 0x3a2418, ust: 0x14233f, ten: 0xdba883, kadin: true, sef: true },
 ];
 
 function tuval(w, h, ciz) { const c = document.createElement('canvas'); c.width = w; c.height = h; ciz(c.getContext('2d'), w, h); return c; }
@@ -104,7 +105,7 @@ function kur(kap, ajanlar, secildi) {
   const bitki = (x, z, s = 1, tur = 0) => { const g = new T.Group(); g.position.set(x, 0, z); g.scale.setScalar(s); sahne.add(g); silindir(g, .2, .15, .36, M.saksi, 0, .18, 0); silindir(g, .18, .18, .02, M.toprak, 0, .355, 0); const r = zar(100 + x * 13 + z * 7 | 0 || 3);
     const sekil = new T.Shape(); sekil.moveTo(0, 0); sekil.bezierCurveTo(.11, .1, .1, .32, 0, .46); sekil.bezierCurveTo(-.1, .32, -.11, .1, 0, 0); const yg = new T.ShapeGeometry(sekil, 8), p = yg.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, -(p.getY(i) ** 2) * .7 + Math.abs(p.getX(i)) * .5); yg.computeVertexNormals();
     for (let i = 0; i < 20; i++) { const a = i * 2.4, h = .55 + r() * (tur ? .5 : .85), uc = V(Math.cos(a) * .1 * h, h, Math.sin(a) * .1 * h); if (i % 2 === 0) uzuv(g, V(0, .35, 0), uc, .008, M.yaprak); const l = ekle(g, yg, M.yaprak, ...uc.toArray()); l.rotation.set(0, -a + Math.PI / 2, 0); l.rotateX(.35 + r() * .8); l.scale.setScalar(.75 + r() * .5); } return g; };
-  bitki(-5.6, -3.7, 1.35); bitki(3.35, -3.75, 1.2, 1); bitki(5.7, .4, 1.5);
+  bitki(-5.6, -3.7, 1.35); bitki(3.35, -3.75, 1.2, 1); bitki(5.8, -.1, 1.3);
 
   // EKRAN dokuları
   const ekranlar = [];
@@ -144,16 +145,17 @@ function kur(kap, ajanlar, secildi) {
     const g = new T.Group(); g.position.set(a.x, 0, a.z); g.rotation.y = a.r; sahne.add(g);
     kutu(g, 1.62, .04, .78, M.ahsap, 0, .74, 0, .012); [[-.74, -.32], [.74, -.32], [-.74, .32], [.74, .32]].forEach(([x, z]) => kutu(g, .045, .72, .045, M.siyah, x, .36, z, .006)); kutu(g, 1.45, .3, .02, M.siyah, 0, .55, -.33, .004); kutu(g, .38, .5, .55, M.beyaz, .54, .3, -.02, .02);
     const em = ekranYap(i);
-    [[0, 0, .66, .385], ...(i % 2 ? [[-.6, .42, .44, .27]] : [])].forEach(([x, ry, w, h], k) => { const m = new T.Group(); m.position.set(x, 1.09, -.17 + (k ? .04 : 0)); m.rotation.y = ry; g.add(m); kutu(m, w + .03, h + .03, .025, M.siyah, 0, 0, 0, .008); ekle(m, new T.PlaneGeometry(w, h), em, 0, 0, .0145, 0); kutu(m, .05, .26, .03, M.metal, 0, -.25, -.03, .006); kutu(m, .24, .012, .17, M.metal, 0, -.335, 0, .005); });
+    [a.sef ? [-.5, .5, .5, .3] : [0, 0, .66, .385], ...(i % 2 && !a.sef ? [[-.6, .42, .44, .27]] : [])].forEach(([x, ry, w, h], k) => { const m = new T.Group(); m.position.set(x, 1.09, -.17 + (k ? .04 : 0)); m.rotation.y = ry; g.add(m); kutu(m, w + .03, h + .03, .025, M.siyah, 0, 0, 0, .008); ekle(m, new T.PlaneGeometry(w, h), em, 0, 0, .0145, 0); kutu(m, .05, .26, .03, M.metal, 0, -.25, -.03, .006); kutu(m, .24, .012, .17, M.metal, 0, -.335, 0, .005); });
     kutu(g, .42, .018, .14, M.beyaz, 0, .771, .17, .006); for (let r = 0; r < 3; r++) kutu(g, .39, .006, .032, M.file, 0, .783, .13 + r * .04, .002); const fare = ekle(g, new T.SphereGeometry(.035, 14, 10), M.beyaz, .32, .768, .19); fare.scale.set(.8, .5, 1.3);
     silindir(g, .038, .033, .09, [M.beyaz, M.koyu][i % 2], -.36, .805, .12); silindir(g, .034, .034, .004, M.toprak, -.36, .846, .12); for (let k = 0; k < 4; k++) { const p = kutu(g, .21, .004, .29, M.kagit, .57, .764 + k * .005, .1, .001); p.rotation.y = .1 * (k - 1); }
     // masa lambası
-    silindir(g, .06, .07, .02, M.siyah, .68, .77, -.2); uzuv(g, V(.68, .78, -.2), V(.7, 1.12, -.24), .007, M.siyah); uzuv(g, V(.7, 1.12, -.24), V(.56, 1.24, -.1), .007, M.siyah); const b = ekle(g, new T.ConeGeometry(.065, .09, 20, 1, true), mat([0x1f5fa8, 0x17a2a8, 0xe2674a, 0xe0b04c, 0x3f7d4a][i], .4, .2, { side: T.DoubleSide }), .54, 1.22, -.08); ekle(g, new T.SphereGeometry(.022, 12, 8), new T.MeshBasicMaterial({ color: 0xffe2ae }), .54, 1.195, -.08, 0);
+    silindir(g, .06, .07, .02, M.siyah, .68, .77, -.2); uzuv(g, V(.68, .78, -.2), V(.7, 1.12, -.24), .007, M.siyah); uzuv(g, V(.7, 1.12, -.24), V(.56, 1.24, -.1), .007, M.siyah); const b = ekle(g, new T.ConeGeometry(.065, .09, 20, 1, true), mat([0x1f5fa8, 0x17a2a8, 0xe2674a, 0xe0b04c, 0x3f7d4a, 0xd9a93a][i], .4, .2, { side: T.DoubleSide }), .54, 1.22, -.08); ekle(g, new T.SphereGeometry(.022, 12, 8), new T.MeshBasicMaterial({ color: 0xffe2ae }), .54, 1.195, -.08, 0);
+    if (a.sef) { kutu(g, 1.5, .5, .025, M.ahsap, 0, .46, -.36, .006); const isim = kutu(g, .42, .11, .02, mat(0xffffff, .5, 0), 0, .82, -.33, .004); isim.material = mat(0xe8c15a, .35, .5); const yz = ekle(g, new T.PlaneGeometry(.4, .1), new T.MeshBasicMaterial({ map: doku(tuval(256, 64, c => { c.fillStyle = '#e8c15a'; c.fillRect(0, 0, 256, 64); c.fillStyle = '#14233f'; c.font = 'bold 44px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('ŞEF', 128, 35); })) }), 0, .82, -.342, 0); yz.rotation.y = Math.PI; }
     // sandalye
     const s = new T.Group(); s.position.z = .74; g.add(s); kutu(s, .5, .08, .48, M.file, 0, .47, 0, .035); const srt = kutu(s, .46, .6, .055, M.file, 0, .87, .27, .027); srt.rotation.x = .12; kutu(s, .06, .3, .03, M.metal, 0, .62, .28, .01); silindir(s, .028, .028, .36, M.metal, 0, .27, 0); for (let k = 0; k < 5; k++) { const q = k * 1.2566, u = V(Math.cos(q) * .28, .075, Math.sin(q) * .28); uzuv(s, V(0, .1, 0), u, .017, M.siyah); ekle(s, new T.SphereGeometry(.032, 12, 8), M.siyah, u.x, .033, u.z); } [-1, 1].forEach(y => { kutu(s, .05, .03, .27, M.siyah, y * .28, .7, 0, .012); uzuv(s, V(y * .28, .69, .02), V(y * .24, .48, .04), .011, M.siyah); });
     const k = new T.Group(); k.position.z = .74; g.add(k);
-    const p = insan(k, { ...a, otur: .52, egim: -.09, alt: i % 2 ? M.kot : M.pantolon, gozluk: i === 1 || i === 3, dx: .24, dz: -.13, el: [V(.1, .04, -.27), V(-.1, .04, -.27)] });
-    const ic = new T.PointLight([0x7fb2ff, 0xd8e8ff, 0x86a6ff, 0xffe3b0, 0x7dffc4][i], gece ? .42 : .16, 1.8, 2); ic.position.set(0, 1.12, .2); g.add(ic);
+    const p = insan(k, { ...a, otur: .52, egim: -.09, alt: i % 2 ? M.kot : M.pantolon, gozluk: i === 1 || i === 3 || a.sef, dx: .24, dz: -.13, el: [V(.1, .04, -.27), V(-.1, .04, -.27)] });
+    const ic = new T.PointLight([0x7fb2ff, 0xd8e8ff, 0x86a6ff, 0xffe3b0, 0x7dffc4, 0xffe0a0][i], gece ? .42 : .16, 1.8, 2); ic.position.set(0, 1.12, .2); g.add(ic);
     const ust = g.localToWorld(V(0, 1.72, .7)); g.updateMatrixWorld(); kisiler.push({ ...p, g, faz: i * 1.7, nokta: g.localToWorld(V(0, 1.55, .74)), masa: g.localToWorld(V(.1, .95, .05)) });
   });
 
@@ -187,7 +189,7 @@ function kur(kap, ajanlar, secildi) {
   const et = document.createElement('div'); et.className = 'etiketler'; kap.append(et);
   const etiket = kisiler.map((k, i) => { const b = document.createElement('button'); b.type = 'button'; b.onclick = () => { secildi(i); odak(i); }; et.append(b); return { b, p: k.nokta }; });
   const benE = document.createElement('button'); benE.type = 'button'; benE.className = 'ben'; benE.textContent = 'Ben'; benE.onclick = () => { secildi(-1); odak(-1); }; et.append(benE); etiket.push({ b: benE, p: benNokta });
-  const guncelle = l => l.forEach((a, i) => { if (etiket[i] && i < 5) { etiket[i].b.textContent = a.ad; etiket[i].b.classList.toggle('calisiyor', !!a.calisiyor); } }); guncelle(ajanlar);
+  const guncelle = l => l.forEach((a, i) => { if (etiket[i] && i < kisiler.length) { etiket[i].b.textContent = a.ad; etiket[i].b.classList.toggle('calisiyor', !!a.calisiyor); } }); guncelle(ajanlar);
 
   let hedef = null; const bak = V(.05, .75, -.35);
   const genel = () => { const o = kam.aspect, dar = o < 1.1, u = dar ? Math.min(17, 11.6 / Math.max(.55, o)) : Math.max(9.4, 13 / Math.sqrt(o)), b = dar ? V(.55, 1.35, -.2) : bak.clone(); return { k: (dar ? V(1.6, 4.3, 8.2) : V(2.0, 3.7, 8.2)).normalize().multiplyScalar(u).add(b), b }; };
