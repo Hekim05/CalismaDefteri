@@ -74,6 +74,7 @@ dialog{border:0;border-radius:16px;padding:20px;width:min(520px,calc(100% - 24px
 #ofis{height:clamp(300px,44vh,560px)}.altsira{justify-content:flex-end}.tamD{margin-top:32px;border-top:1px solid var(--cizgi);padding-top:20px}.tamD p{color:var(--soft);font-size:15px;margin:0 0 12px;max-width:60ch}footer{color:var(--soft);font-size:14px;margin-top:28px}
 #sefLink{position:fixed;right:14px;bottom:18px;z-index:20;min-height:56px;padding:0 20px;border-radius:28px;background:#14694f;color:#fff;font-weight:700;font-size:17px;display:flex;align-items:center;text-decoration:none;box-shadow:0 4px 14px #040c1f66}#bildirim{bottom:86px}main{padding-bottom:110px}
 #kartvizit{bottom:14px;width:min(360px,calc(100% - 92px))}
+.hatK{margin-top:16px;padding:14px 16px 16px;border-radius:14px;background:var(--ya)}.hatK p{margin:4px 0 12px;font-size:15px}
 </style></head><body>
 <section id="ofis" aria-label="Ajanların çalıştığı ofis">
  <div class="ust"><div><h1>Çalışma Defteri</h1><p id="ozet">Çalışmalar yükleniyor</p></div><button class="cam" id="buyut" type="button">Büyüt</button></div>
@@ -87,7 +88,7 @@ dialog{border:0;border-radius:16px;padding:20px;width:min(520px,calc(100% - 24px
  <div id="liste"></div>
 </section>
 <section id="b-belgeler" hidden><div id="belgeListe"></div></section>
-<section id="b-takvim" hidden><div class="tk"><div><div class="ayust"><h2 id="ayAd"></h2><button class="dugme" id="onceki" type="button" aria-label="Önceki ay">‹</button><button class="dugme" id="bugune" type="button">Bugün</button><button class="dugme" id="sonraki" type="button" aria-label="Sonraki ay">›</button></div><div class="izgara" id="izgara"></div></div><div class="gk"><h3 id="gunAd"></h3><ul id="gunListe"></ul></div></div></section>
+<section id="b-takvim" hidden><div class="tk"><div><div class="ayust"><h2 id="ayAd"></h2><button class="dugme" id="onceki" type="button" aria-label="Önceki ay">‹</button><button class="dugme" id="bugune" type="button">Bugün</button><button class="dugme" id="sonraki" type="button" aria-label="Sonraki ay">›</button></div><div class="izgara" id="izgara"></div></div><div class="gk"><h3 id="gunAd"></h3><ul id="gunListe"></ul><div class="hatK"><b>Hatırlatmalar</b><p>Yalnız sana açık özel defterde tutulur, bu sayfada görünmez.</p><a class="dugme ana" href="https://claude.ai/artifact/MqE9ai74DQqGLD1QeHy6Zb#takvim" target="_blank" rel="noopener">Hatırlatmaları aç</a></div></div></div></section>
 <div class="tamD"><p>Bütün çalışmalar, notlar, etkinlikler ve öneriler özel defterde. Claude hesabı ister.</p><a class="dugme ana" href="https://claude.ai/artifact/MqE9ai74DQqGLD1QeHy6Zb" target="_blank" rel="noopener">Tam defteri aç</a></div>
 <footer id="alt"></footer>
 </main>
@@ -95,7 +96,7 @@ dialog{border:0;border-radius:16px;padding:20px;width:min(520px,calc(100% - 24px
 <div id="bildirim" role="status" hidden><span id="bMetin"></span><button class="cam" id="bGeri" type="button">Geri al</button></div>
 <script>
 {
-const APP_VERSION = '2026.12.29-3';
+const APP_VERSION = '2026.12.30-1';
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),DEFTER='https://claude.ai/artifact/MqE9ai74DQqGLD1QeHy6Zb';
 const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],AYK=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'],GUN=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
 const BTUR={ozet:'Yönetici özetleri',set:'Dosya setleri ve planlar',rapor:'Raporlar',rehber:'Rehberler ve metinler'},YILDIZ='<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z"/></svg>';
@@ -125,8 +126,9 @@ function takvim(){const y=ay.getFullYear(),m=ay.getMonth(),k=(ay.getDay()+6)%7,n
  const d=gunD(secGun);$('gunAd').textContent=d.getDate()+' '+AY[d.getMonth()]+' '+GUN[d.getDay()];$('gunListe').innerHTML=gunun(secGun).map(x=>`<li><div><a href="${E(adres(x.url)||DEFTER)}" target="_blank" rel="noopener" style="color:inherit;font-weight:600">${E(x.baslik)}</a><small>${E(x.ozet)}</small></div></li>`).join('')||'<li><div>Bu günde kayıt yok.</div></li>'}
 $('izgara').onclick=e=>{const b=e.target.closest('[data-g]');if(b){secGun=b.dataset.g;takvim()}};
 const git=n=>{ay=new Date(ay.getFullYear(),ay.getMonth()+n,1);takvim()};$('onceki').onclick=()=>git(-1);$('sonraki').onclick=()=>git(1);$('bugune').onclick=()=>{ay=new Date();ay.setDate(1);secGun=iso(new Date());takvim()};
-const SAYFA=['calismalar','belgeler','takvim'];function yol(){const h=location.hash.slice(1),s=SAYFA.includes(h)?h:'calismalar';SAYFA.forEach(x=>$('b-'+x).hidden=x!==s);document.querySelectorAll('#menu a').forEach(a=>a.getAttribute('href')==='#'+s?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
-addEventListener('hashchange',yol);yol();takvim();
+const SAYFA=['calismalar','belgeler','takvim'];function yol(){const h=location.hash.slice(1).split('/')[0],s=SAYFA.includes(h)?h:'calismalar';SAYFA.forEach(x=>$('b-'+x).hidden=x!==s);document.querySelectorAll('#menu a').forEach(a=>a.getAttribute('href')==='#'+s?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+function gunAc(){const g=location.hash.match(/^#takvim\/(\d{4}-\d{2}-\d{2})$/);if(!g)return;secGun=g[1];ay=gunD(secGun);ay.setDate(1);takvim();requestAnimationFrame(()=>$('menu').scrollIntoView())}
+addEventListener('hashchange',()=>{yol();gunAc()});yol();takvim();gunAc();
 const yukle=()=>fetch('./veri.json').then(r=>{if(!r.ok)throw r.status;return r.json()}).then(v=>{veri=v;ciz()}).catch(()=>{if(!veri){$('ozet').textContent='Liste yüklenemedi';$('liste').innerHTML='<p class="bos">Liste yüklenemedi. İnternet bağlantısını kontrol edip sayfayı yeniden aç.</p>'}});yukle();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)yukle()});
 window.ofisBaslat=()=>{try{ofis=Ofis.kur($('ofis'),AJAN,kart);$('yukleniyor').hidden=true}catch(e){console.warn(e);$('yukleniyor').textContent='Bu cihaz 3 boyutlu ofisi gösteremiyor. Liste aşağıda çalışıyor.'}};
